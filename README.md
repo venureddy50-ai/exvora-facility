@@ -1,28 +1,32 @@
-# Nexvora Facility Management Services – Website
+# Nexvora Facility Management Services website
 
-Static website for **www.nexvorafacility.com**. Plain HTML, CSS and JavaScript; no build step.
+Static website. Plain HTML, CSS and JavaScript, with no build step.
 
-## Structure
-- `index.html` – the whole page (Home, Services, Corporate, About, Careers, FAQ, Contact)
-- `css/style.css` – styles
-- `js/app.js` – service catalogue, booking cart, slider, forms
-- `images/` – logo and photos
+## Pages
+- `index.html` – home, with the call back form
+- `services.html` – all services, with scope and pricing basis
+- `sectors.html`, `about.html`, `careers.html`
+- `contact.html` – contact details and the enquiry form
+- `proposal.html` – proposal form for contracts and on-site teams
+- One page per service, written for search (file names contain `hyderabad`)
+- `404.html`, `robots.txt`, `sitemap.xml` – add any new page to the sitemap
+- `css/style.css` – styles; colours are at the top
+- `js/app.js` – mobile menu, enquiry list and forms
 
 ## Editing
-- **Services / prices:** edit the `SERVICES` list at the top of `js/app.js`.
-- **Phone / email / WhatsApp:** `CONTACT` at the top of `js/app.js`, plus the links in `index.html`.
+- **Services:** edit the `<li class="svc">` rows in `services.html` and in that service's own page. Each needs a unique `data-id`,
+  a `data-title`, and `data-aud` set to `home`, `business` or `both`.
+- **Phone, email, WhatsApp:** change `CONTACT` at the top of `js/app.js`, and the links in every page.
+- **Header and footer:** these are repeated in every page, so change every HTML file.
 
 ## Forms
-All forms (call back, quote, booking cart, corporate proposal, job application) are emailed to
-**avp@nexvorafacility.com** through [FormSubmit](https://formsubmit.co).
-The first time a form is submitted from the live site, FormSubmit sends a one-time
-**activation email** to that inbox: open it and click *Activate Form*. After that, every
-submission arrives as an email. If sending ever fails, the visitor is offered WhatsApp instead.
+All forms are emailed to **avp@nexvorafacility.com** through [FormSubmit](https://formsubmit.co).
+The first submission from the live site sends a one-time activation email to that inbox: open it
+and click *Activate Form*. If sending fails, the visitor is offered WhatsApp instead.
 
 ## Hosting
-Any static host works (GitHub Pages, Vercel, Netlify, cPanel). Upload the folder as-is and
-point the domain at it.
+Pushing to `main` deploys to GitHub Pages through `.github/workflows/pages.yml`.
 
 ## Photo credits
-Photos from [Pexels](https://www.pexels.com) (free licence), plus the company's own photos
-from the previous site.
+Photos from [Pexels](https://www.pexels.com) (free licence), plus the company's own photos from the
+previous site.
