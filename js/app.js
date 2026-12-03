@@ -5,11 +5,10 @@
   const CONTACT = {
     phone: "+91 91000 61117",
     whatsapp: "919100061117",
-    email: "avp@nexvorafacility.com",
   };
   // Forms are delivered to this inbox through FormSubmit (https://formsubmit.co).
   // The first submission sends a one-time activation email: click "Activate" in it.
-  const FORM_ENDPOINT = "https://formsubmit.co/ajax/" + CONTACT.email;
+  const FORM_ENDPOINT = "https://formsubmit.co/ajax/bknexvora@gmail.com";
   const FREQUENCIES = ["One-time", "Monthly", "Quarterly", "Annual contract"];
   const STORE = "nexvora_enquiry";
 
@@ -115,6 +114,10 @@
     save();
   }));
 
+  /* ---------- Home page: pointing at a sector shows its photo ---------- */
+  $$("#sectors li").forEach((li, _, all) => ["mouseenter", "focusin"].forEach((type) =>
+    li.addEventListener(type, () => all.forEach((x) => x.classList.toggle("is-on", x === li)))));
+
   /* ---------- Services filter ---------- */
   $$('input[name="aud"]').forEach((radio) => radio.addEventListener("change", () => {
     $$(".svc").forEach((row) => {
@@ -168,6 +171,7 @@
         _subject: `New ${title} – nexvorafacility.com`,
         _template: "table",
         _captcha: "false",
+        ...(data.Email && { _replyto: data.Email }),
         "Submitted from": location.href,
       })),
     });

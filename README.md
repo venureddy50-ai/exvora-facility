@@ -9,18 +9,21 @@ Static website. Plain HTML, CSS and JavaScript, with no build step.
 - `contact.html` – contact details and the enquiry form
 - `proposal.html` – proposal form for contracts and on-site teams
 - One page per service, written for search (file names contain `hyderabad`)
+- `privacy-policy.html`, `refund-policy.html` – linked from every footer; change the "last updated" date when the terms change
 - `404.html`, `robots.txt`, `sitemap.xml` – add any new page to the sitemap
 - `css/style.css` – styles; colours are at the top
-- `js/app.js` – mobile menu, enquiry list and forms
+- `js/app.js` – menu, enquiry list and forms
+- `images/` – most photos come as a pair, `name.webp` and `name-640.webp` (phones); replace both together
 
 ## Editing
 - **Services:** edit the `<li class="svc">` rows in `services.html` and in that service's own page. Each needs a unique `data-id`,
   a `data-title`, and `data-aud` set to `home`, `business` or `both`.
-- **Phone, email, WhatsApp:** change `CONTACT` at the top of `js/app.js`, and the links in every page.
-- **Header and footer:** these are repeated in every page, so change every HTML file.
+- **Phone, email, WhatsApp:** change `CONTACT` at the top of `js/app.js` (phone and WhatsApp), and the links in every page.
+- **Header, Services menu and footer:** these are repeated in every page, so change every HTML file.
 
 ## Forms
-All forms are emailed to **avp@nexvorafacility.com** through [FormSubmit](https://formsubmit.co).
+All forms are emailed to **bknexvora@gmail.com** (`FORM_ENDPOINT` in `js/app.js`) through [FormSubmit](https://formsubmit.co).
+The address shown to visitors stays avp@nexvorafacility.com.
 The first submission from the live site sends a one-time activation email to that inbox: open it
 and click *Activate Form*. If sending fails, the visitor is offered WhatsApp instead.
 
