@@ -60,7 +60,7 @@
   function setMenu(open) {
     nav.classList.toggle("is-open", open);
     menuBtn.setAttribute("aria-expanded", String(open));
-    menuBtn.textContent = open ? "Close" : "Menu";
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Menu");
   }
   menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
   nav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
