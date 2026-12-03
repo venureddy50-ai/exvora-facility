@@ -164,8 +164,11 @@
   }
 
   async function deliver(title, data) {
+    // Stop waiting after 15 seconds, so the visitor is offered WhatsApp instead of an endless "Sending…".
+    const stop = new AbortController();
+    const timer = setTimeout(() => stop.abort(), 15000);
     const res = await fetch(FORM_ENDPOINT, {
-      method: "POST",
+      method: "POST", signal: stop.signal, keepalive: true,
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(Object.assign({}, data, {
         _subject: `New ${title} – nexvorafacility.com`,
@@ -176,6 +179,7 @@
       })),
     });
     const json = await res.json().catch(() => ({}));
+    clearTimeout(timer);
     if (!res.ok || String(json.success) !== "true") throw new Error(json.message || "Form service unavailable");
   }
 
@@ -186,7 +190,7 @@
     });
     const call = make("a", { className: "btn btn--alt", href: "tel:+" + CONTACT.whatsapp, textContent: "Call " + CONTACT.phone });
     const box = make("div", { className: "result", tabIndex: -1 },
-      make("h2", { textContent: sent ? "Thank you. We have received your details." : "Your details were not sent" }),
+      make("h2", { textContent: sent ? "Thank you. We have received your details." : "Your details may not have been sent" }),
       make("p", {
         textContent: sent
           ? `Our operations desk will contact you on ${data.Phone}.`

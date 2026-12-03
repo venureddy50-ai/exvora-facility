@@ -13,9 +13,12 @@ Static website. Plain HTML, CSS and JavaScript, with no build step.
 - `404.html`, `robots.txt`, `sitemap.xml` – add any new page to the sitemap
 - `css/style.css` – styles; colours are at the top
 - `js/app.js` – menu, enquiry list and forms
+- `images/logo-mark.svg` (emblem), `wordmark.svg` (NEXVORA lettering, header) and `wordmark-light.svg` (footer)
 - `images/` – most photos come as a pair, `name.webp` and `name-640.webp` (phones); replace both together
 
 ## Editing
+- **Links:** leave `.html` out (`href="services"`, home is `href="./"`). `vercel.json` (`cleanUrls`) serves the pages that way and
+  redirects old `.html` addresses. Opening the files directly from a folder will not follow these links; use `npx serve`.
 - **Services:** edit the `<li class="svc">` rows in `services.html` and in that service's own page. Each needs a unique `data-id`,
   a `data-title`, and `data-aud` set to `home`, `business` or `both`.
 - **Phone, email, WhatsApp:** change `CONTACT` at the top of `js/app.js` (phone and WhatsApp), and the links in every page.
