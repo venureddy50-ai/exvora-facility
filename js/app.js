@@ -32,6 +32,30 @@
 
   $("#year").textContent = new Date().getFullYear();
 
+  /* ---------- Google Analytics (live site only) ----------
+     Counts page views, calls, WhatsApp taps and enquiries. Never pass names, phone
+     numbers, messages or WhatsApp links to track(): Google does not allow personal data. */
+  const GA_ID = "G-ETQ8LYEE89";
+  let track = () => {};
+  if (/(^|\.)nexvorafacility\.com$/.test(location.hostname)) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", GA_ID);
+    const tag = document.createElement("script");
+    tag.async = true;
+    tag.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+    document.head.append(tag);
+    track = (name, params) => window.gtag("event", name, params || {});
+  }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a[href]");
+    if (!a) return;
+    if (a.href.startsWith("tel:")) track("phone_click");
+    else if (a.href.startsWith("https://wa.me/")) track("whatsapp_click");
+    else if (a.href.startsWith("mailto:")) track("email_click");
+  });
+
   /* ---------- Mobile menu ---------- */
   const menuBtn = $("#menuBtn"), nav = $("#nav");
   function setMenu(open) {
@@ -181,6 +205,7 @@
       btn.textContent = "Sending…";
       let sent = true;
       try { await deliver(title, data); } catch (_) { sent = false; }
+      track(sent ? "generate_lead" : "form_error", { form_name: title });
       showResult(form, sent, title, data);
       if (sent && form.id === "enquiry") { list = []; save(); }
     });

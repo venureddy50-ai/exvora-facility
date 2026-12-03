@@ -24,8 +24,14 @@ All forms are emailed to **avp@nexvorafacility.com** through [FormSubmit](https:
 The first submission from the live site sends a one-time activation email to that inbox: open it
 and click *Activate Form*. If sending fails, the visitor is offered WhatsApp instead.
 
+## Analytics
+Google Analytics is set up in `js/app.js` (`GA_ID`) and runs only on nexvorafacility.com. It counts page views,
+`phone_click`, `whatsapp_click`, `email_click`, `generate_lead` (form sent) and `form_error`.
+Keep "Outbound clicks" off in Analytics: the WhatsApp link shown after a form holds the visitor's details.
+
 ## Hosting
-Pushing to `main` deploys to GitHub Pages through `.github/workflows/pages.yml`.
+Pushing to `main` deploys to Vercel (project `nexvora-facility`), which serves www.nexvorafacility.com.
+It also deploys to GitHub Pages through `.github/workflows/pages.yml`.
 
 ## Photo credits
 Photos from [Pexels](https://www.pexels.com) (free licence), plus the company's own photos from the
