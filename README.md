@@ -31,7 +31,7 @@ The first submission from the live site sends a one-time activation email to tha
 and click *Activate Form*. If sending fails, the visitor is offered WhatsApp instead.
 
 ## Analytics
-Google Analytics is set up in `js/app.js` (`GA_ID`) and runs only on nexvorafacility.com. It counts page views,
+Google Analytics is set up in `js/app.js` (`GA_ID`) and runs only on nexvorafacility.com. It loads only after the visitor chooses Accept in the privacy popup. It counts page views,
 `phone_click`, `whatsapp_click`, `email_click`, `generate_lead` (form sent) and `form_error`.
 Keep "Outbound clicks" off in Analytics: the WhatsApp link shown after a form holds the visitor's details.
 

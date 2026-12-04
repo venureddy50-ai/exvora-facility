@@ -31,22 +31,67 @@
 
   $("#year").textContent = new Date().getFullYear();
 
-  /* ---------- Google Analytics (live site only) ----------
-     Counts page views, calls, WhatsApp taps and enquiries. Never pass names, phone
-     numbers, messages or WhatsApp links to track(): Google does not allow personal data. */
-  const GA_ID = "G-ETQ8LYEE89";
+  /* ---------- Privacy popup and Google Analytics ----------
+     Analytics loads only after Accept, and only on the live site. It counts page views, calls,
+     WhatsApp taps and enquiries. Never pass names, phone numbers, messages or WhatsApp links
+     to track(): Google does not allow personal data. */
+  const GA_ID = "G-ETQ8LYEE89", LIVE = /(^|\.)nexvorafacility\.com$/.test(location.hostname);
   let track = () => {};
-  if (/(^|\.)nexvorafacility\.com$/.test(location.hostname)) {
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag("js", new Date());
-    window.gtag("config", GA_ID);
-    const tag = document.createElement("script");
-    tag.async = true;
-    tag.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
-    document.head.append(tag);
+  function analytics(on) {
+    window["ga-disable-" + GA_ID] = !on;
+    track = () => {};
+    if (!on) {
+      const domain = location.hostname.replace(/^www\./, "");
+      document.cookie.split("; ").forEach((c) => {
+        const name = c.split("=")[0];
+        if (/^_ga/.test(name)) document.cookie = `${name}=; Max-Age=0; path=/; domain=.${domain}`;
+      });
+      return;
+    }
+    if (!LIVE) return;
+    if (!window.gtag) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", GA_ID);
+      const tag = document.createElement("script");
+      tag.async = true;
+      tag.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+      document.head.append(tag);
+    }
     track = (name, params) => window.gtag("event", name, params || {});
   }
+  (function privacyPopup() {
+    const KEY = "nexvora-privacy", policy = document.querySelector('footer li a[href*="privacy-policy"]');
+    let saved = null, opener = null;
+    try { saved = localStorage.getItem(KEY); } catch (_) { /* storage blocked: ask again on the next page */ }
+    const box = document.createElement("section");
+    box.className = "privacy";
+    box.hidden = true;
+    box.tabIndex = -1;
+    box.setAttribute("aria-label", "Privacy choices");
+    box.innerHTML = `<p class="privacy__title">Your privacy</p>
+      <p>May we use Google Analytics cookies to count visits? The website works the same if you decline. <a href="${policy ? policy.getAttribute("href") : "privacy-policy"}">Read our privacy policy</a></p>
+      <div><button type="button" data-answer="no">Decline</button><button type="button" data-answer="yes">Accept</button></div>`;
+    document.body.prepend(box);
+    box.addEventListener("click", (e) => {
+      const answer = e.target.dataset.answer;
+      if (!answer) return;
+      try { localStorage.setItem(KEY, answer); } catch (_) { /* as above */ }
+      analytics(answer === "yes");
+      box.hidden = true;
+      if (opener) opener.focus({ preventScroll: true });
+    });
+    if (policy) {
+      const item = document.createElement("li");
+      opener = Object.assign(document.createElement("button"), { type: "button", className: "privacy-link", textContent: "Privacy choices" });
+      opener.addEventListener("click", () => { box.hidden = false; box.focus({ preventScroll: true }); });
+      item.append(opener);
+      policy.closest("li").after(item);
+    }
+    if (saved === "yes" || saved === "no") analytics(saved === "yes");
+    else box.hidden = false;
+  })();
   document.addEventListener("click", (e) => {
     const a = e.target.closest && e.target.closest("a[href]");
     if (!a) return;
